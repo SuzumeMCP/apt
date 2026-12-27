@@ -15,13 +15,15 @@
 
 - `Packages` の `Filename:` は `pool/<tag>/<debファイル名>` の相対パスで出力します（Cloudflare 302 経由で GitHub Releases の実体を取得）
 - `Release` / `InRelease` は GPG 署名します
-- 公開鍵: `https://suzumemcp.dttjp.com/apt/gpg.key`
+- 公開鍵: `https://suzumemcp.dttjp.com/apt/gpg.key`（`curl` で取得する場合は GitHub 直リンク: `https://raw.githubusercontent.com/SuzumeMCP/apt/gh-pages/gpg.key`）
 
 ## 使い方（予定・パッケージ未公開）
 
+> **注意:** 公開鍵を `raw.githubusercontent.com` の GitHub 直リンクから取得しているのは、`suzumemcp.dttjp.com` から素の `curl` で取得したときに Cloudflare 無料プランの Bot Fight Mode が返す HTTP 403 を回避するためです。
+
 ```bash
 sudo install -d /usr/share/keyrings
-curl -fsSL https://suzumemcp.dttjp.com/apt/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/suzumemcp.gpg
+curl -fsSL https://raw.githubusercontent.com/SuzumeMCP/apt/gh-pages/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/suzumemcp.gpg
 
 # 安定版
 echo "deb [signed-by=/usr/share/keyrings/suzumemcp.gpg] https://suzumemcp.dttjp.com/apt stable main" | sudo tee /etc/apt/sources.list.d/suzumemcp.list
