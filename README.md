@@ -3,65 +3,81 @@
 </p>
 
 <h1 align="center">SuzumeMCP</h1>
-<p align="center"><b>🎀 apt — APT リポジトリのメタデータ＆公開鍵（Debian / Ubuntu）</b></p>
+<p align="center"><b>🎀 apt — APT repository metadata &amp; public key (Debian / Ubuntu)</b></p>
 
 <p align="center">
-  <a href="https://suzumemcp.dttjp.com">🌐 公式サイト</a> ・
+  <a href="https://suzumemcp.dttjp.com">🌐 Official site</a> ・
   <a href="https://github.com/SuzumeMCP">♡ GitHub Organization</a> ・
   <a href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a> ・
   <a href="https://github.com/SuzumeMCP/plugins">🧸 Plugins</a>
 </p>
 
-> 🎀 **SuzumeMCP の Debian / Ubuntu 系向け APT リポジトリのメタデータと公開鍵のみ** を配信するリポジトリです。
+<p align="center">
+  <b>English</b> ・ <a href="README.ja.md">日本語</a>
+</p>
+
+> 🎀 This repository serves **only the metadata and public key of SuzumeMCP's APT repository for Debian / Ubuntu systems**.
 >
-> ✨ *MCP を、どの端末からでも。*
+> ✨ *MCP, from any device.*
 
-- 🌐 配信 URL（予定）: `https://suzumemcp.dttjp.com/apt/`（GitHub Pages を有効化し、`gh-pages` ブランチから配信）
-- 📦 ここに置くもの: `dists/<suite>/...`（`Packages.gz`, `Release`, `InRelease` 等）と `gpg.key` のみ
-- 🚫 **`.deb` 本体は置きません** — 実体は [`SuzumeMCP/suzumemcp` の Releases](https://github.com/SuzumeMCP/suzumemcp/releases) にアップロードし、Cloudflare Redirect Rule（302）で `/apt/pool/*` から `https://github.com/SuzumeMCP/suzumemcp/releases/download/<tag>/<file>` へ転送します
+> 🚧 **SuzumeMCP is self-hosted only.** There is NO official cloud, hosted, or SaaS edition. See the "Self-hosted only" section below and [NOTICE](NOTICE) for the trademark terms.
 
-## 🍬 スイート構成
+- 🌐 Distribution URL (planned): `https://suzumemcp.dttjp.com/apt/` (GitHub Pages enabled, served from the `gh-pages` branch)
+- 📦 What is stored here: only `dists/<suite>/...` (`Packages.gz`, `Release`, `InRelease`, etc.) and `gpg.key`
+- 🚫 **No `.deb` packages are stored here** — the actual files are uploaded to [`SuzumeMCP/suzumemcp` Releases](https://github.com/SuzumeMCP/suzumemcp/releases) and requests to `/apt/pool/*` are redirected to `https://github.com/SuzumeMCP/suzumemcp/releases/download/<tag>/<file>` by a Cloudflare Redirect Rule (302)
 
-| スイート | 対応チャンネル |
+## 🍬 Suite layout
+
+| Suite | Channel |
 | :--- | :--- |
-| `stable` | 安定版（Stable） |
-| `prerelease` | 準安定版（PreRelease） |
+| `stable` | Stable |
+| `prerelease` | PreRelease |
 
-- `Packages` の `Filename:` は `pool/<tag>/<debファイル名>` の相対パスで出力します（Cloudflare 302 経由で GitHub Releases の実体を取得）
-- `Release` / `InRelease` は GPG 署名します
-- 🔑 公開鍵: `https://suzumemcp.dttjp.com/apt/gpg.key`（`curl` で取得する場合は GitHub 直リンク: `https://raw.githubusercontent.com/SuzumeMCP/apt/gh-pages/gpg.key`）
+- The `Filename:` field in `Packages` is emitted as the relative path `pool/<tag>/<deb filename>` (the real file is fetched from GitHub Releases through the Cloudflare 302)
+- `Release` / `InRelease` are GPG-signed
+- 🔑 Public key (published at the first release): `https://suzumemcp.dttjp.com/apt/gpg.key` (GitHub direct link for `curl`: `https://raw.githubusercontent.com/SuzumeMCP/apt/gh-pages/gpg.key`)
 
-## 🐧 使い方（予定・パッケージ未公開）
+> 🔑 **Public key status:** `gpg.key` and the `dists/` metadata are placed on the `gh-pages` branch when the first release is published. As of 2026-12-29 they have not been placed yet, so the public key URLs above (both `suzumemcp.dttjp.com/apt/gpg.key` and the GitHub direct link) cannot be fetched yet. The commands below become usable once the first release is out.
 
-> ⚠️ **注意:** 公開鍵を `raw.githubusercontent.com` の GitHub 直リンクから取得しているのは、`suzumemcp.dttjp.com` から素の `curl` で取得したときに Cloudflare 無料プランの Bot Fight Mode が返す HTTP 403 を回避するためです。
+## 🐧 Usage (planned — no packages published yet)
+
+> ⚠️ **Note:** The public key is fetched from the `raw.githubusercontent.com` direct link because Cloudflare's free-plan Bot Fight Mode returns HTTP 403 when a plain `curl` requests it from `suzumemcp.dttjp.com`.
 
 ```bash
 sudo install -d /usr/share/keyrings
 curl -fsSL https://raw.githubusercontent.com/SuzumeMCP/apt/gh-pages/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/suzumemcp.gpg
 
-# 安定版
+# Stable
 echo "deb [signed-by=/usr/share/keyrings/suzumemcp.gpg] https://suzumemcp.dttjp.com/apt stable main" | sudo tee /etc/apt/sources.list.d/suzumemcp.list
 
-# 準安定版を使う場合
+# PreRelease
 # echo "deb [signed-by=/usr/share/keyrings/suzumemcp.gpg] https://suzumemcp.dttjp.com/apt prerelease main" | sudo tee /etc/apt/sources.list.d/suzumemcp.list
 
 sudo apt update
 ```
 
-## 🌿 ブランチ構成
+## 🌿 Branch layout
 
-| ブランチ | 内容 |
+| Branch | Contents |
 | :--- | :--- |
-| `main` | README・LICENSE |
-| `gh-pages` | GitHub Pages 配信内容（`.nojekyll`, `index.html`、および将来のメタデータ／公開鍵） |
+| `main` | README, LICENSE, NOTICE |
+| `gh-pages` | GitHub Pages content (`.nojekyll`, `index.html`, and future metadata / public key) |
 
-## 🔗 関連リンク
+## 🔗 Related links
 
-- 🏠 総括・仕様: <https://github.com/SuzumeMCP/suzumemcp>
-- 📚 アーキテクチャ確定仕様 §5・§7: <https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md>
-- 🍬 RPM リポジトリ: <https://github.com/SuzumeMCP/rpm>
-- [コントリビューションガイド](https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md) · [セキュリティ](https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md)
+- 🏠 Overview & specs: <https://github.com/SuzumeMCP/suzumemcp>
+- 📚 Confirmed architecture spec §5 · §7: <https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md>
+- 🍬 RPM repository: <https://github.com/SuzumeMCP/rpm>
+- [Contributing guide](https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md) · [Security](https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md)
 
-## 📜 ライセンス
+## 🐤 Self-hosted only
 
-MIT — Copyright (c) 2026 SuzumeMCP Contributors
+SuzumeMCP is **self-hosted software**. There is **no official cloud, hosted, or managed SaaS edition** of SuzumeMCP, and the SuzumeMCP Organization does not operate or endorse any third-party hosted service that uses the SuzumeMCP name.
+
+- ✅ Running SuzumeMCP on your own servers, modifying it, embedding it in your own products, or offering it to your own customers or employees is welcome under the Apache License 2.0 — including use by reputable companies.
+- ⚠️ If you run a service based on SuzumeMCP, do not present it as an official SuzumeMCP service or imply endorsement, partnership, or affiliation.
+- 🚫 Under **Apache License 2.0 Section 6**, the "SuzumeMCP" name, wordmark, and logos may not be used in the name, domain, or branding of a hosted service, or in claims of official endorsement / affiliation, without prior written permission. See [NOTICE](NOTICE).
+
+## 📜 License
+
+**Apache License 2.0** — Copyright 2026 SuzumeMCP Contributors. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
