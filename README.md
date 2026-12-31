@@ -22,7 +22,7 @@
 >
 > ✨ *MCP, from any device.*
 
-> 🚧 **SuzumeMCP is self-hosted only.** There is NO official cloud, hosted, or SaaS edition. See the "Self-hosted only" section below and [NOTICE](NOTICE) for the trademark terms.
+> 🚧 **SuzumeMCP is self-hosted only.** There is NO official cloud, hosted, or SaaS edition. See the "Self-hosted only" section below and [TRADEMARK.md](https://github.com/SuzumeMCP/.github/blob/main/TRADEMARK.md) for the trademark terms.
 
 - 🌐 Distribution URL: `https://suzumemcp.dttjp.com/apt/` (GitHub Pages, served from the `gh-pages` branch)
 - 📦 What is stored here: `dists/<suite>/...` (`Packages.gz`, `Release`, `InRelease`, etc.) and `gpg.key` only
@@ -37,15 +37,15 @@
 
 - The `Filename:` field in `Packages` is emitted as the relative path `pool/<tag>/<deb filename>` (the real file is fetched from GitHub Releases through the Cloudflare 302)
 - `Release` / `InRelease` are GPG-signed
-- 🔑 Public key: `https://suzumemcp.dttjp.com/apt/gpg.key` (GitHub direct link for `curl`: `https://raw.githubusercontent.com/SuzumeMCP/apt/gh-pages/gpg.key`)
+- 🔑 Public key: `https://suzumemcp.dttjp.com/apt/gpg.key`
 
 ## 🐧 Usage
 
-> ⚠️ **Note:** The public key is fetched from the `raw.githubusercontent.com` direct link because Cloudflare's free-plan Bot Fight Mode returns HTTP 403 when a plain `curl` requests it from `suzumemcp.dttjp.com`.
+> ⚠️ **Note:** The public key URL is unified under `https://suzumemcp.dttjp.com`. The key is placed on `gh-pages` at the first release (not yet available before then). `apt` itself (its own User-Agent) passes Cloudflare, while a plain `curl` / `wget` to the domain is the one rejected by the Bot Fight Mode unless `/apt/gpg.key` (and `/rpm/gpg.key`) is skipped in Cloudflare.
 
 ```bash
 sudo install -d /usr/share/keyrings
-curl -fsSL https://raw.githubusercontent.com/SuzumeMCP/apt/gh-pages/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/suzumemcp.gpg
+curl -fsSL https://suzumemcp.dttjp.com/apt/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/suzumemcp.gpg
 
 # Stable
 echo "deb [signed-by=/usr/share/keyrings/suzumemcp.gpg] https://suzumemcp.dttjp.com/apt stable main" | sudo tee /etc/apt/sources.list.d/suzumemcp.list
@@ -81,13 +81,13 @@ Published packages and their versions are listed on [`SuzumeMCP/suzumemcp` Relea
 | Repository | Role |
 | :--- | :--- |
 | [`SuzumeMCP/.github`](https://github.com/SuzumeMCP/.github) | Organization profile and shared community health files (Issue / PR templates, security policy, contribution guide) |
-| [`SuzumeMCP/server`](https://github.com/SuzumeMCP/server) | SuzumeMCP Server — Go engine, four Profiles (MCP / Admin / API / Board), and the specifications in `docs/` |
+| [`SuzumeMCP/server`](https://github.com/SuzumeMCP/server) | SuzumeMCP Server — Go engine, four Profiles (MCP / Console / API / Board), and the specifications in `docs/` |
 | [`SuzumeMCP/suzume-node-protocol`](https://github.com/SuzumeMCP/suzume-node-protocol) | Official Suzume Node Protocol specification and machine-readable schema bundle (`v0.2.0`) |
 | [`SuzumeMCP/nodes`](https://github.com/SuzumeMCP/nodes) | Catalog registry of official and community Nodes (`registry.json`) |
 | [`SuzumeMCP/consoles`](https://github.com/SuzumeMCP/consoles) | Catalog of the administrative consoles — `console-web` and `console-cli` |
-| [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) | Administrator WebUI / PWA (Admin Profile) |
+| [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) | Administrator WebUI / PWA (Console Profile) |
 | [`SuzumeMCP/console-cli`](https://github.com/SuzumeMCP/console-cli) | `suzumectl` — GUI-free administrator CLI with cross-OS builds |
-| [`SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp) | Umbrella repository: overview, architecture spec, API Single Source of Truth, and integrated Stable / PreRelease releases |
+| [`SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp) | Umbrella repository: overview, release & distribution architecture, and integrated Stable / PreRelease releases |
 | [`SuzumeMCP/suzumemcp.github.io`](https://github.com/SuzumeMCP/suzumemcp.github.io) | Landing page, documentation site, and auto-update JSON (`/update/stable.json`, `/update/prerelease.json`) |
 | [`SuzumeMCP/apt`](https://github.com/SuzumeMCP/apt) | APT repository metadata and public key for Debian / Ubuntu (`/apt/`) |
 | [`SuzumeMCP/rpm`](https://github.com/SuzumeMCP/rpm) | DNF/RPM repository metadata and public key for Fedora / RHEL (`/rpm/`) |
@@ -111,7 +111,7 @@ SuzumeMCP is **self-hosted software**. There is **no official cloud, hosted, or 
 
 - ✅ Running SuzumeMCP on your own servers, modifying it, embedding it in your own products, or offering it to your own customers or employees is welcome under the Apache License 2.0 — including use by reputable companies.
 - ⚠️ If you run a service based on SuzumeMCP, do not present it as an official SuzumeMCP service or imply endorsement, partnership, or affiliation.
-- 🚫 Under **Apache License 2.0 Section 6**, the "SuzumeMCP" name, wordmark, and logos may not be used in the name, domain, or branding of a hosted service, or in claims of official endorsement / affiliation, without prior written permission. See [NOTICE](NOTICE).
+- 🚫 Under **Apache License 2.0 Section 6**, the "SuzumeMCP" name, wordmark, and logos may not be used in the name, domain, or branding of a hosted service, or in claims of official endorsement / affiliation, without prior written permission. See [TRADEMARK.md](https://github.com/SuzumeMCP/.github/blob/main/TRADEMARK.md) and [NOTICE](NOTICE).
 
 ## 📜 License
 

@@ -22,7 +22,7 @@
 >
 > ✨ *MCP を、どの端末からでも。*
 
-> 🚧 **SuzumeMCP はセルフホスト専用です。** 公式のクラウド版・ホスト版・SaaS 版は存在しません。下の「セルフホスト専用」の節と [NOTICE](NOTICE) の商標条項を見てね。
+> 🚧 **SuzumeMCP はセルフホスト専用です。** 公式のクラウド版・ホスト版・SaaS 版は存在しません。下の「セルフホスト専用」の節と [TRADEMARK.md](https://github.com/SuzumeMCP/.github/blob/main/TRADEMARK.md) の商標方針を見てね。
 
 - 🌐 配信 URL: `https://suzumemcp.dttjp.com/apt/`（GitHub Pages を有効化し、`gh-pages` ブランチから配信）
 - 📦 ここに置くもの: `dists/<suite>/...`（`Packages.gz`, `Release`, `InRelease` 等）と `gpg.key` のみ
@@ -37,15 +37,15 @@
 
 - `Packages` の `Filename:` は `pool/<tag>/<debファイル名>` の相対パスで出力します（Cloudflare 302 経由で GitHub Releases の実体を取得）
 - `Release` / `InRelease` は GPG 署名します
-- 🔑 公開鍵: `https://suzumemcp.dttjp.com/apt/gpg.key`（`curl` で取得する場合は GitHub 直リンク: `https://raw.githubusercontent.com/SuzumeMCP/apt/gh-pages/gpg.key`）
+- 🔑 公開鍵: `https://suzumemcp.dttjp.com/apt/gpg.key`
 
 ## 🐧 使い方
 
-> ⚠️ **注意:** 公開鍵を `raw.githubusercontent.com` の GitHub 直リンクから取得しているのは、`suzumemcp.dttjp.com` から素の `curl` で取得したときに Cloudflare 無料プランの Bot Fight Mode が返す HTTP 403 を回避するためです。
+> ⚠️ **注意:** 公開鍵の URL は `https://suzumemcp.dttjp.com` に統一しています。公開鍵は初回リリース時に `gh-pages` へ配置されます（それまでは未配置で取得できません）。`apt` 本体（APT の User-Agent）は Cloudflare を通過しますが、ドメインへ素の `curl` / `wget` で取得すると Bot Fight Mode で 403 になるため、Cloudflare 側で `/apt/gpg.key`（と `/rpm/gpg.key`）を Skip 対象にします。
 
 ```bash
 sudo install -d /usr/share/keyrings
-curl -fsSL https://raw.githubusercontent.com/SuzumeMCP/apt/gh-pages/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/suzumemcp.gpg
+curl -fsSL https://suzumemcp.dttjp.com/apt/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/suzumemcp.gpg
 
 # 安定版
 echo "deb [signed-by=/usr/share/keyrings/suzumemcp.gpg] https://suzumemcp.dttjp.com/apt stable main" | sudo tee /etc/apt/sources.list.d/suzumemcp.list
@@ -81,13 +81,13 @@ sudo apt update
 | リポジトリ | 役割 |
 | :--- | :--- |
 | [`SuzumeMCP/.github`](https://github.com/SuzumeMCP/.github) | Organization プロフィールと全リポジトリ共通のコミュニティファイル（Issue / PR テンプレート・セキュリティポリシー・コントリビューションガイド） |
-| [`SuzumeMCP/server`](https://github.com/SuzumeMCP/server) | SuzumeMCP Server — Go 製エンジン、4 Profile（MCP / Admin / API / Board）、`docs/` の正本仕様 |
+| [`SuzumeMCP/server`](https://github.com/SuzumeMCP/server) | SuzumeMCP Server — Go 製エンジン、4 Profile（MCP / Console / API / Board）、`docs/` の正本仕様 |
 | [`SuzumeMCP/suzume-node-protocol`](https://github.com/SuzumeMCP/suzume-node-protocol) | Suzume Node Protocol 公式仕様書・機械可読スキーマバンドル（`v0.2.0`） |
 | [`SuzumeMCP/nodes`](https://github.com/SuzumeMCP/nodes) | 公式＆コミュニティ Nodes のカタログレジストリ（`registry.json`） |
 | [`SuzumeMCP/consoles`](https://github.com/SuzumeMCP/consoles) | 管理コンソールのカタログ — `console-web` と `console-cli` をまとめて紹介 |
-| [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) | 管理者 WebUI / PWA（Admin Profile） |
+| [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) | 管理者 WebUI / PWA（Console Profile） |
 | [`SuzumeMCP/console-cli`](https://github.com/SuzumeMCP/console-cli) | `suzumectl` — GUI 依存ゼロの管理者 CLI、クロスコンパイルで全 OS 対応 |
-| [`SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp) | 総合案内・アーキテクチャ仕様・API の Single Source of Truth・統合 Stable / PreRelease リリースの umbrella リポジトリ |
+| [`SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp) | 総合案内・リリース／配布アーキテクチャ・統合 Stable / PreRelease リリースの umbrella リポジトリ |
 | [`SuzumeMCP/suzumemcp.github.io`](https://github.com/SuzumeMCP/suzumemcp.github.io) | ランディングページ・ドキュメントサイト・自動更新 JSON（`/update/stable.json`, `/update/prerelease.json`） |
 | [`SuzumeMCP/apt`](https://github.com/SuzumeMCP/apt) | Debian / Ubuntu 向け APT リポジトリのメタデータ＆公開鍵（`/apt/`） |
 | [`SuzumeMCP/rpm`](https://github.com/SuzumeMCP/rpm) | Fedora / RHEL 向け DNF/RPM リポジトリのメタデータ＆公開鍵（`/rpm/`） |
@@ -111,7 +111,7 @@ SuzumeMCP は **セルフホストのソフトウェア** です。SuzumeMCP に
 
 - ✅ 自前のサーバーでの運用、改修、自社製品への組み込み、自社の顧客や従業員への提供は、Apache License 2.0 の下で歓迎します（良識ある企業の利用も歓迎）。
 - ⚠️ SuzumeMCP を使ったサービスを運用する場合でも、SuzumeMCP 公式のサービスであるかのように表示したり、公式の推奨・提携・関連があると示唆したりしないでください。
-- 🚫 **Apache License 2.0 第6条** に基づき、事前の書面による許可なく、「SuzumeMCP」の名称・ワードマーク・ロゴを、ホスティングサービスの名称・ドメイン・ブランディングや、公式の推奨・提携の宣伝に使用することはできません。詳しくは [NOTICE](NOTICE) を見てね。
+- 🚫 **Apache License 2.0 第6条** に基づき、事前の書面による許可なく、「SuzumeMCP」の名称・ワードマーク・ロゴを、ホスティングサービスの名称・ドメイン・ブランディングや、公式の推奨・提携の宣伝に使用することはできません。詳しくは [TRADEMARK.md](https://github.com/SuzumeMCP/.github/blob/main/TRADEMARK.md) と [NOTICE](NOTICE) を見てね。
 
 ## 📜 ライセンス
 
